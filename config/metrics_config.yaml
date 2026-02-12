@@ -1,0 +1,37 @@
+# Custom Metrics Configuration
+# Defines default parameters for each metric type.
+
+discrete_metrics:
+  response_completeness:
+    allowed_values:
+      - complete
+      - partial
+      - incomplete
+  format_compliance:
+    allowed_values:
+      - pass
+      - fail
+
+numeric_metrics:
+  keyword_coverage:
+    allowed_values: [0.0, 1.0]
+  response_conciseness:
+    allowed_values: [0.0, 1.0]
+
+ranking_metrics:
+  response_ranker:
+    allowed_values: 3  # Number of items in the ranked output
+
+# LLM-based metrics (require OPENAI_API_KEY)
+llm_metrics:
+  tone_checker:
+    type: discrete
+    allowed_values:
+      - professional
+      - casual
+      - neutral
+    model: gpt-4o-mini
+  relevance_scorer:
+    type: numeric
+    allowed_values: [0.0, 1.0]
+    model: gpt-4o-mini
